@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Atividade JSON</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+  line-height: 1.6;
+  color: #222;
+  background-color: #f5f5f5;
+}
+h1 {
+  color: #1a4f8b;
+  border-bottom: 3px solid #1a4f8b;
+  padding-bottom: 8px;
+}
+h2 {
+  color: #1a4f8b;
+  margin-top: 40px;
+}
+pre {
+  background-color: #e4e4e4;
+  padding: 12px;
+  border-radius: 5px;
+  overflow-x: auto;
+}
+code {
+  background-color: #e4e4e4;
+  padding: 2px 4px;
+}
+pre code {
+  padding: 0;
+}
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 15px 0;
+  background-color: white;
+}
+th, td {
+  border: 1px solid #999;
+  padding: 8px;
+  text-align: left;
+}
+th {
+  background-color: #1a4f8b;
+  color: white;
+}
+</style>
+</head>
+<body>
+
+<h1>JSON: Syntax, Values, Parse e Stringify</h1>
+<p><strong>Atividade prática individual</strong><br>
+Aluno:Jean Victor <br>
+Data: 01/12/2026</p>
+<h2>O que é JSON?</h2>
+<p>JSON significa <em>JavaScript Object Notation</em>. É um formato de texto usado para guardar e trocar dados entre programas, por exemplo entre um site e um servidor. Ele é fácil de ler e é usado em várias linguagens, não só no JavaScript.</p>
+<p>Neste trabalho eu explico quatro termos: <strong>JSON Syntax</strong>, <strong>JSON Values</strong>, <strong>JSON Parse</strong> e <strong>JSON Stringify</strong>.</p>
+
+<h2>1. JSON Syntax</h2>
+<p>Syntax quer dizer sintaxe, ou seja, as regras de como escrever um JSON. Exemplo:</p>
+<pre><code>{
+  "nome": "Maria",
+  "idade": 20,
+  "estudante": true,
+  "notas": [8, 9.5, 7]
+}</code></pre>
+<p>As regras são:</p>
+<ul>
+  <li>Os dados são escritos em pares de <code>"chave": valor</code>.</li>
+  <li>A chave sempre fica entre aspas duplas.</li>
+  <li>Os pares são separados por vírgula (sem vírgula depois do último).</li>
+  <li>As chaves <code>{ }</code> guardam um objeto.</li>
+  <li>Os colchetes <code>[ ]</code> guardam uma lista (array).</li>
+  <li>Não pode usar aspas simples e não pode ter comentários.</li>
+</ul>
+<p>Exemplo de erro: <code>{ nome: 'Maria' }</code> está errado porque a chave está sem aspas e o valor está com aspas simples. O certo é <code>{ "nome": "Maria" }</code>.</p>
+
+<h2>2. JSON Values</h2>
+<p>Values quer dizer valores. São os tipos de dados que podem aparecer depois dos dois pontos (ou dentro de uma lista). No JSON existem 6 tipos:</p>
+<table>
+  <tr>
+    <th>Tipo</th>
+    <th>Exemplo</th>
+  </tr>
+  <tr>
+    <td>string (texto)</td>
+    <td><code>"Maria"</code></td>
+  </tr>
+  <tr>
+    <td>number (número)</td>
+    <td><code>20</code> ou <code>9.5</code></td>
+  </tr>
+  <tr>
+    <td>object (objeto)</td>
+    <td><code>{ "cidade": "Santos" }</code></td>
+  </tr>
+  <tr>
+    <td>array (lista)</td>
+    <td><code>[1, 2, 3]</code></td>
+  </tr>
+  <tr>
+    <td>boolean (verdadeiro ou falso)</td>
+    <td><code>true</code> ou <code>false</code></td>
+  </tr>
+  <tr>
+    <td>null (vazio)</td>
+    <td><code>null</code></td>
+  </tr>
+</table>
+<p>Alguns valores do JavaScript não existem no JSON, como <code>undefined</code> e funções. Datas também não têm um tipo próprio, então são guardadas como texto.</p>
+
+<h2>3. JSON Parse</h2>
+<p>O <code>JSON.parse()</code> pega um texto escrito em JSON e transforma em um objeto do JavaScript, para a gente conseguir usar os dados no código.</p>
+<pre><code>let texto = '{"nome": "Maria", "idade": 20}';
+let pessoa = JSON.parse(texto);
+
+console.log(pessoa.nome);  // Maria
+console.log(pessoa.idade); // 20</code></pre>
+<p>Se o texto estiver escrito errado (por exemplo com aspas simples), o <code>JSON.parse()</code> dá erro. Dá para tratar o erro com <code>try...catch</code>:</p>
+<pre><code>try {
+  let pessoa = JSON.parse("{'nome': 'Maria'}");
+} catch (erro) {
+  console.log("O JSON está errado");
+}</code></pre>
+
+<h2>4. JSON Stringify</h2>
+<p>O <code>JSON.stringify()</code> faz o contrário do parse: pega um objeto do JavaScript e transforma em um texto no formato JSON. Isso é útil para guardar ou enviar os dados.</p>
+<pre><code>let pessoa = { nome: "Maria", idade: 20 };
+let texto = JSON.stringify(pessoa);
+
+console.log(texto);
+// {"nome":"Maria","idade":20}</code></pre>
+<p>Dá para deixar o texto mais organizado passando um número de espaços:</p>
+<pre><code>console.log(JSON.stringify(pessoa, null, 2));</code></pre>
+<p>Atenção: se o objeto tiver uma propriedade com <code>undefined</code> ou com uma função, ela é ignorada no resultado.</p>
+
+<h2>Relação entre os conceitos</h2>
+<p>Os quatro termos estão ligados:</p>
+<ul>
+  <li>A <strong>Syntax</strong> são as regras para escrever o texto JSON.</li>
+  <li>Os <strong>Values</strong> são os tipos de dados que podem ser usados nesse texto.</li>
+  <li>O <strong>Stringify</strong> transforma objeto em texto JSON.</li>
+  <li>O <strong>Parse</strong> transforma texto JSON em objeto.</li>
+</ul>
+<p>Um exemplo de uso junto é guardar dados no <code>localStorage</code> do navegador, que só aceita texto:</p>
+<pre><code>let pessoa = { nome: "Maria", idade: 20 };
+
+// guardar (objeto vira texto)
+localStorage.setItem("pessoa", JSON.stringify(pessoa));
+
+// pegar de volta (texto vira objeto)
+let pessoaSalva = JSON.parse(localStorage.getItem("pessoa"));
+console.log(pessoaSalva.nome); // Maria</code></pre>
+<p>Se o texto não seguir a Syntax ou usar um valor que não existe no JSON, o Parse não funciona.</p>
+
+   <h2>Fontes pesquisadas</h2>
+   <ul>
+  <li>W3Schools. JSON Syntax: <a href="https://www.w3schools.com/js/js_json_syntax.asp">https://www.w3schools.com/js/js_json_syntax.asp</a></li>
+  <li>W3Schools. JSON Data Types: <a href="https://www.w3schools.com/js/js_json_datatypes.asp">https://www.w3schools.com/js/js_json_datatypes.asp</a></li>
+  <li>W3Schools. JSON.parse(): <a href="https://www.w3schools.com/js/js_json_parse.asp">https://www.w3schools.com/js/js_json_parse.asp</a></li>
+  <li>W3Schools. JSON.stringify(): <a href="https://www.w3schools.com/js/js_json_stringify.asp">https://www.w3schools.com/js/js_json_stringify.asp</a></li>
+  <li>MDN Web Docs. JSON: <a href="https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/JSON">https://developer.mozilla.org/pt-BR/docs/Web/JavaScript/Reference/Global_Objects/JSON</a></li>
+  <li>JSON.org. Introdução ao JSON: <a href="https://www.json.org/json-pt.html">https://www.json.org/json-pt.html</a></li>
+</ul>
+
+</body>
+</html>
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+</html>
